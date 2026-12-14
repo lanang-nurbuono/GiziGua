@@ -61,6 +61,7 @@
     <nav>
         <a href="/home">Home</a>
         <a href="{{ route('makanan.index') }}">Daftar Makanan</a>
+        <a href="{{ route('gizis.index') }}">Detail Gizi</a>
     </nav>
 
     <div class="container">
