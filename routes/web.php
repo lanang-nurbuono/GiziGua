@@ -19,6 +19,7 @@ Route::post('/makanan/simpan', [DaftarController::class, 'store'])->name('makana
 Route::get('/makanan/edit/{id}', [DaftarController::class, 'edit'])->name('makanan.edit');
 Route::put('/makanan/update/{id}', [DaftarController::class, 'update'])->name('makanan.update');
 
+
 Route::resource('recipes', RecipeController::class);
 Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
 Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

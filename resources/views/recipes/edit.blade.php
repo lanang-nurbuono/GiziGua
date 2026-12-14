@@ -1,4 +1,4 @@
-@extends('layoutss.dev')
+@extends('layouts.app')
 
 @section('title', 'Ubah Resep')
 
