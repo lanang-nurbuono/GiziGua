@@ -96,7 +96,7 @@
     <div>
         <a href="/home">Home</a>
         <a href="{{ route('makanan.index') }}">Daftar Makanan</a>
-        <a href="#">Kategori</a>
+        <a href="{{ route('kategori.index') }}">Kategori</a>
         <a href="{{ route('recipes.index') }}">Daftar Resep</a>
         <a href="{{ route('profile.edit') }}">Profile</a>
     </div>
@@ -119,27 +119,30 @@
 <section class="container">
     <h2>Kategori Makanan</h2>
 
-    <div class="content">
-        <div class="card">
-            <h3>Karbohidrat</h3>
-            <p>Sumber energi tubuh.</p>
-        </div>
+    @php
+    $ringkasanKategori = [
+        'Karbohidrat' => 'Sumber energi tubuh.',
+        'Protein' => 'Membantu pertumbuhan tubuh.',
+        'Sayuran' => 'Kaya vitamin dan mineral.',
+        'Buah-buahan' => 'Sumber vitamin alami.',
+    ];
+@endphp
 
-        <div class="card">
-            <h3>Protein</h3>
-            <p>Membantu pertumbuhan tubuh.</p>
-        </div>
+<div class="content">
+    @forelse ($kategoris as $kategori)
+        <a class="card"
+           href="{{ route('kategori.show', $kategori) }}"
+           style="display: block; color: inherit; text-decoration: none;">
+            <h3>{{ $kategori->nama_kategori }}</h3>
 
-        <div class="card">
-            <h3>Sayuran</h3>
-            <p>Kaya vitamin dan mineral.</p>
-        </div>
-
-        <div class="card">
-            <h3>Buah-buahan</h3>
-            <p>Sumber vitamin alami.</p>
-        </div>
-    </div>
+            @isset($ringkasanKategori[$kategori->nama_kategori])
+                <p>{{ $ringkasanKategori[$kategori->nama_kategori] }}</p>
+            @endisset
+        </a>
+    @empty
+        <p>Belum ada kategori. <a href="{{ route('kategori.index') }}">Tambah kategori</a>.</p>
+    @endforelse
+</div>
 </section>
 
 <section class="container">
