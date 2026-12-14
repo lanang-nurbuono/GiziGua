@@ -96,9 +96,10 @@
     <div>
         <a href="/home">Home</a>
         <a href="{{ route('makanan.index') }}">Daftar Makanan</a>
-        <a href="{{ route('kategori.index') }}">Kategori</a>
-        <a href="{{ route('recipes.index') }}">Daftar Resep</a>
-        <a href="{{ route('profile.edit') }}">Profile</a>
+        <a href="#">Kategori</a>
+        <a href="#">Kandungan Gizi</a>
+        <a href="{{ route('recipes.index') }}">Resep</a>
+        <a href="#">Profile</a>
     </div>
 </nav>
 
