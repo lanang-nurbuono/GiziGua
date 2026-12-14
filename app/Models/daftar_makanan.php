@@ -12,5 +12,7 @@ class daftar_makanan extends Model
         'nama_makanan',
         'warna_makanan',
         'rasa_makanan',
+        'kategori_id',
+        'deskripsi',
     ];
 }
