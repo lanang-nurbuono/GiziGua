@@ -79,6 +79,7 @@
             <a href="/home">Home</a>
             <a href="{{ route('makanan.index') }}">Daftar Makanan</a>
             <a href="{{ route('recipes.index') }}">Daftar Resep</a>
+            
         </div>
         <div>
             <a href="{{ route('profile.edit') }}" style="margin-right: 0;">Profil</a>

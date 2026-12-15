@@ -39,7 +39,10 @@
                 <td>{{ $gizi->karbohidrat }} g</td>
                 <td>{{ $gizi->serat }} g</td>
                 <td>
-                    <a href="{{ route('gizis.edit', $gizi->id) }}">Edit</a>
+                    <a href="{{ route('gizis.edit', $gizi->id) }}"
+                       style="color:#198754; text-decoration:none; margin-right:15px;">
+                        Edit
+                    </a>
 
                     <form action="{{ route('gizis.destroy', $gizi->id) }}"
                           method="POST"
@@ -48,7 +51,8 @@
                         @method('DELETE')
 
                         <button type="submit"
-                                onclick="return confirm('Yakin ingin menghapus data ini?')">
+                                onclick="return confirm('Yakin ingin menghapus data ini?')"
+                                style="background:none; border:none; padding:0; color:#0d6efd; cursor:pointer; font:inherit;">
                             Hapus
                         </button>
                     </form>
