@@ -110,7 +110,6 @@
     <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
         <a href="{{ route('makanan.index') }}">Lihat Daftar Makanan</a>
         <a href="{{ route('recipes.index') }}">Lihat Daftar Resep</a>
-        <a href="{{ route('kategori.index') }}">Lihat Kategori Makanan</a>
         <a href="{{ route('gizis.index') }}">Lihat Detail Gizi</a>
     </div>
 </section>
