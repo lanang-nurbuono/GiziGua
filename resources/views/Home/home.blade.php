@@ -95,11 +95,7 @@
     <h2>GIZIGue</h2>
     <div>
         <a href="/home">Home</a>
-        <a href="{{ route('makanan.index') }}">Daftar Makanan</a>
-        <a href="#">Kategori</a>
-        <a href="#">Kandungan Gizi</a>
-        <a href="{{ route('recipes.index') }}">Resep</a>
-        <a href="#">Profile</a>
+        <a href="{{ route('profile.edit') }}">Profile</a>
     </div>
 </nav>
 
@@ -114,6 +110,8 @@
     <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
         <a href="{{ route('makanan.index') }}">Lihat Daftar Makanan</a>
         <a href="{{ route('recipes.index') }}">Lihat Daftar Resep</a>
+        <a href="{{ route('kategori.index') }}">Lihat Kategori Makanan</a>
+        <a href="{{ route('gizis.index') }}">Lihat Detail Gizi</a>
     </div>
 </section>
 

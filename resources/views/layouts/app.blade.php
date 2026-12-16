@@ -75,11 +75,7 @@
         <a href="/home">Home</a>
         <a href="{{ route('makanan.index') }}">Daftar Makanan</a>
         <a href="{{ route('gizis.index') }}">Detail Gizi</a>
-        <div>
-            <a href="/home">Home</a>
-            <a href="{{ route('makanan.index') }}">Daftar Makanan</a>
-            <a href="{{ route('recipes.index') }}">Daftar Resep</a>
-        </div>
+        <a href="{{ route('recipes.index') }}">Daftar Resep</a>
         <div>
             <a href="{{ route('profile.edit') }}" style="margin-right: 0;">Profil</a>
         </div>
