@@ -111,6 +111,7 @@
         <a href="{{ route('makanan.index') }}">Lihat Daftar Makanan</a>
         <a href="{{ route('recipes.index') }}">Lihat Daftar Resep</a>
         <a href="{{ route('gizis.index') }}">Lihat Detail Gizi</a>
+        <a href="{{ route('kategori.index') }}">Lihat Kategori Makanan</a>
     </div>
 </section>
 

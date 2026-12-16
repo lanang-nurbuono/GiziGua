@@ -13,11 +13,11 @@
 
     <div class="card border-0 shadow-sm">
 
-        <div class="card-header bg-white py-3">
+        <div class="card-header bg-success text-white py-3">
             <h5 class="fw-bold mb-0">Form Tambah Makanan</h5>
         </div>
 
-        <div class="card-body p-4">
+        <div class="card-body p-4 bg-light">
 
             @if($errors->any())
                 <div class="alert alert-danger">

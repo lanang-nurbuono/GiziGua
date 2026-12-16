@@ -48,6 +48,25 @@
                 </div>
             @endif
 
+            {{-- Pencarian Data --}}
+            <form action="{{ route('makanan.index') }}" method="GET" class="mb-3">
+                <div class="input-group" style="max-width: 400px;">
+                    <input type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Cari nama atau kode makanan..."
+                        value="{{ request('search') }}">
+
+                    <button type="submit" class="btn btn-primary">
+                        Cari
+                    </button>
+
+                    <a href="{{ route('makanan.index') }}" class="btn btn-secondary">
+                        Reset
+                    </a>
+                </div>
+            </form>
+
             {{-- Tabel --}}
             <div class="table-responsive mx-auto" style="max-width: 1250px; margin-top: 20px;">
 

@@ -75,6 +75,7 @@
         <a href="{{ route('makanan.index') }}">Daftar Makanan</a>
         <a href="{{ route('gizis.index') }}">Detail Gizi</a>
         <a href="{{ route('recipes.index') }}">Daftar Resep</a>
+        <a href="{{ route('kategori.index') }}">Kategori Makanan</a>
         <a href="{{ route('profile.edit') }}" style="margin-right: 0;">Profil</a>
     </nav>
 
