@@ -1,17 +1,17 @@
 @extends('layouts.app')
 
 @section('content')
-    <a href="{{ route('home') }}">← Kembali ke Home</a>
 
-    <h1 class="my-3 text-2xl font-bold">{{ $kategori->nama_kategori }}</h1>
-    <div class="my-3 flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-2xl font-bold">{{ $kategori->nama_kategori }}</h1>
+    <div class="my-3 grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+    <h1 class="text-center text-2xl font-bold sm:col-start-2">
+        {{ $kategori->nama_kategori }}
+    </h1>
 
     <button type="button"
             id="tombol-tambah-makanan"
             aria-controls="panel-tambah-makanan"
             aria-expanded="{{ $errors->any() ? 'true' : 'false' }}"
-            class="rounded bg-green-700 px-4 py-2 text-white">
+            class="justify-self-end rounded bg-green-700 px-4 py-2 text-white">
         + Tambah Makanan
     </button>
 </div>
