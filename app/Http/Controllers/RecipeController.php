@@ -8,17 +8,9 @@ use Illuminate\Http\Request;
 
 class RecipeController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
-        $query = Resep::with('foods')->latest();
-
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where('nama', 'like', "%{$search}%")
-                  ->orWhere('deskripsi', 'like', "%{$search}%");
-        }
-
-        $recipes = $query->get();
+        $recipes = Resep::with('foods')->latest()->get();
 
         return view('recipes.index', compact('recipes'));
     }
@@ -32,14 +24,14 @@ class RecipeController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nama'        => 'required|string|max:255',
-            'porsi'       => 'required|integer|min:1',
-            'waktu_masak' => 'required|integer|min:1',
-            'deskripsi'   => 'nullable|string',
-            'langkah'     => 'required|string',
-            'makanan_id'  => 'nullable|array',
-            'makanan_id.*'=> 'nullable|exists:makanans,id',
-            'jumlah_gram' => 'nullable|array',
+            'nama'         => 'required|string|max:255',
+            'porsi'        => 'required|integer|min:1',
+            'waktu_masak'  => 'required|integer|min:1',
+            'deskripsi'    => 'nullable|string',
+            'langkah'      => 'required|string',
+            'makanan_id'   => 'nullable|array',
+            'makanan_id.*' => 'nullable|exists:makanans,id',
+            'jumlah_gram'  => 'nullable|array',
             'jumlah_gram.*'=> 'nullable|integer|min:1',
         ]);
 
@@ -75,14 +67,14 @@ class RecipeController extends Controller
         $recipe = Resep::findOrFail($id);
 
         $validated = $request->validate([
-            'nama'        => 'required|string|max:255',
-            'porsi'       => 'required|integer|min:1',
-            'waktu_masak' => 'required|integer|min:1',
-            'deskripsi'   => 'nullable|string',
-            'langkah'     => 'required|string',
-            'makanan_id'  => 'nullable|array',
-            'makanan_id.*'=> 'nullable|exists:makanans,id',
-            'jumlah_gram' => 'nullable|array',
+            'nama'         => 'required|string|max:255',
+            'porsi'        => 'required|integer|min:1',
+            'waktu_masak'  => 'required|integer|min:1',
+            'deskripsi'    => 'nullable|string',
+            'langkah'      => 'required|string',
+            'makanan_id'   => 'nullable|array',
+            'makanan_id.*' => 'nullable|exists:makanans,id',
+            'jumlah_gram'  => 'nullable|array',
             'jumlah_gram.*'=> 'nullable|integer|min:1',
         ]);
 
