@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Kategori;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 class KategoriController extends Controller
 {
@@ -92,16 +94,45 @@ public function storeMakanan(Request $request, Kategori $kategori)
         'warna_makanan' => ['required', 'string', 'max:255'],
         'rasa_makanan' => ['required', 'string', 'in:Manis,Asin,Pedas,Asam,Pahit,Gurih'],
         'deskripsi' => ['required', 'string', 'max:2000'],
+        'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
     ]);
 
-    $kategori->makanans()->create($data);
+    $foto = $request->file('gambar');
+    unset($data['gambar']);
+
+    if ($foto) {
+        $path = $foto->store('makanan', 'public');
+
+        if ($path === false) {
+            throw ValidationException::withMessages([
+                'gambar' => 'Foto gagal disimpan. Coba unggah lagi.',
+            ]);
+        }
+
+        $data['gambar'] = $path;
+    }
+
+    try {
+        $kategori->makanans()->create($data);
+    } catch (\Throwable $exception) {
+        if (isset($data['gambar'])) {
+            Storage::disk('public')->delete($data['gambar']);
+        }
+
+        throw $exception;
+    }
 
     return redirect()->route('kategori.show', $kategori)
         ->with('success', 'Makanan berhasil disimpan.');
 }
 public function destroyMakanan(Kategori $kategori, int $makanan)
 {
-    $kategori->makanans()->findOrFail($makanan)->delete();
+    $item = $kategori->makanans()->findOrFail($makanan);
+$item->delete();
+
+if ($item->gambar) {
+    Storage::disk('public')->delete($item->gambar);
+}
 
     return redirect()->route('kategori.show', $kategori)
         ->with('success', 'Makanan berhasil dihapus.');

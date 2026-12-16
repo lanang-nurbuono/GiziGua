@@ -14,5 +14,6 @@ class daftar_makanan extends Model
         'rasa_makanan',
         'kategori_id',
         'deskripsi',
+        'gambar',
     ];
 }

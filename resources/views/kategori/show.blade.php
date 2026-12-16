@@ -41,20 +41,27 @@
     @endif
 </form>
     @forelse ($makanans as $makanan)
-        <article class="mb-3 rounded border bg-white p-3">
-            <h3 class="font-bold">{{ $makanan->nama_makanan }}</h3>
-            <p class="whitespace-pre-line">{{ $makanan->deskripsi }}</p>
-            <form method="POST"
-      action="{{ route('kategori.makanan.destroy', [$kategori, $makanan]) }}"
-      onsubmit="return confirm('Hapus makanan ini dari daftar?')">
-    @csrf
-    @method('DELETE')
+       <article class="mb-3 rounded border bg-white p-3">
+    @if ($makanan->gambar)
+        <img src="{{ asset('storage/' . $makanan->gambar) }}"
+             alt="{{ $makanan->nama_makanan }}"
+             class="mb-3 max-h-48 w-full max-w-xs rounded object-cover">
+    @endif
 
-    <button type="submit" class="mt-2 text-red-700 underline">
-        Hapus
-    </button>
-</form>
-        </article>
+    <h3 class="font-bold">{{ $makanan->nama_makanan }}</h3>
+    <p class="whitespace-pre-line">{{ $makanan->deskripsi }}</p>
+
+    <form method="POST"
+          action="{{ route('kategori.makanan.destroy', [$kategori, $makanan]) }}"
+          onsubmit="return confirm('Hapus makanan ini dari daftar?')">
+        @csrf
+        @method('DELETE')
+
+        <button type="submit" class="mt-2 text-red-700 underline">
+            Hapus
+        </button>
+    </form>
+</article>
     @empty
     @if ($kataKunci !== '')
         <p>Tidak ada makanan yang cocok dengan “{{ $kataKunci }}” di kategori ini.</p>
@@ -64,9 +71,11 @@
 @endforelse
 
 <div id="panel-tambah-makanan" @if (!$errors->any()) hidden @endif>
-    <form method="POST" action="{{ route('kategori.makanan.store', $kategori) }}"
-          class="mt-5 space-y-3 rounded border bg-white p-4">
-        @csrf
+   <form method="POST"
+      action="{{ route('kategori.makanan.store', $kategori) }}"
+      enctype="multipart/form-data"
+      class="mt-5 space-y-3 rounded border bg-white p-4">
+    @csrf
          
         <h2 class="text-lg font-semibold">Tambah makanan</h2>
 
@@ -114,6 +123,11 @@
             <textarea name="deskripsi" rows="3" maxlength="2000" required
                       class="block w-full rounded border p-2">{{ old('deskripsi') }}</textarea>
         </label>
+
+<label for="gambar-makanan" class="block">Foto makanan (opsional)</label>
+<input id="gambar-makanan" name="gambar" type="file"
+       accept="image/jpeg,image/png,image/webp"
+       class="block w-full rounded border p-2">
 
         <button type="submit" class="rounded bg-green-700 px-4 py-2 text-white">
             Simpan makanan
