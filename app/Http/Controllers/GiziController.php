@@ -9,7 +9,7 @@ class GiziController extends Controller
 {
     public function index()
     {
-        $gizis = Gizi::with('makanan')->latest()->get();
+        $gizis = Gizi::with('makanan')->oldest()->get();
 
         return view('gizis.index', compact('gizis'));
     }
