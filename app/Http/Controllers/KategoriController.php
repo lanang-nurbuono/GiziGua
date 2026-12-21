@@ -137,4 +137,63 @@ if ($item->gambar) {
     return redirect()->route('kategori.show', $kategori)
         ->with('success', 'Makanan berhasil dihapus.');
 }
+
+public function editMakanan(Kategori $kategori, int $makanan)
+{
+    $item = $kategori->makanans()->findOrFail($makanan);
+
+    return view('kategori.edit-makanan', compact('kategori', 'item'));
+}
+
+public function updateMakanan(Request $request, Kategori $kategori, int $makanan)
+{
+    $item = $kategori->makanans()->findOrFail($makanan);
+
+    $data = $request->validate([
+        'kode_makanan' => [
+            'required',
+            'string',
+            'max:255',
+            Rule::unique('makanans', 'kode_makanan')->ignore($item),
+        ],
+        'nama_makanan' => ['required', 'string', 'max:255'],
+        'warna_makanan' => ['required', 'string', 'max:255'],
+        'rasa_makanan' => ['required', 'in:Manis,Asin,Pedas,Asam,Pahit,Gurih'],
+        'deskripsi' => ['required', 'string', 'max:2000'],
+        'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+    ]);
+
+    $gambarLama = $item->gambar;
+    $gambarBaru = null;
+    unset($data['gambar']);
+
+    if ($request->hasFile('gambar')) {
+        $gambarBaru = $request->file('gambar')->store('makanan', 'public');
+
+        if ($gambarBaru === false) {
+            throw ValidationException::withMessages([
+                'gambar' => 'Foto gagal disimpan. Coba unggah lagi.',
+            ]);
+        }
+
+        $data['gambar'] = $gambarBaru;
+    }
+
+    try {
+        $item->update($data);
+    } catch (\Throwable $exception) {
+        if ($gambarBaru) {
+            Storage::disk('public')->delete($gambarBaru);
+        }
+
+        throw $exception;
+    }
+
+    if ($gambarBaru && $gambarLama) {
+        Storage::disk('public')->delete($gambarLama);
+    }
+
+    return redirect()->route('kategori.show', $kategori)
+        ->with('success', 'Makanan berhasil diperbarui.');
+}
 }
