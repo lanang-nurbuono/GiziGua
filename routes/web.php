@@ -23,6 +23,15 @@ Route::post('/kategori/{kategori}/makanan', [KategoriController::class, 'storeMa
     KategoriController::class,
     'destroyMakanan',
 ])->name('kategori.makanan.destroy');
+Route::get('/kategori/{kategori}/makanan/{makanan}/edit', [
+    KategoriController::class,
+    'editMakanan',
+])->name('kategori.makanan.edit');
+
+Route::put('/kategori/{kategori}/makanan/{makanan}', [
+    KategoriController::class,
+    'updateMakanan',
+])->name('kategori.makanan.update');
 
 Route::get('/makanan', [DaftarController::class, 'index'])->name('makanan.index');
 Route::get('/makanan/tambah', [DaftarController::class, 'create'])->name('makanan.create');

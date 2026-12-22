@@ -60,6 +60,10 @@
         <button type="submit" class="mt-2 text-red-700 underline">
             Hapus
         </button>
+        <a href="{{ route('kategori.makanan.edit', [$kategori, $makanan]) }}"
+   class="mt-2 inline-block text-green-700 underline">
+    Edit
+</a>
     </form>
 </article>
     @empty
