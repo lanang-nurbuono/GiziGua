@@ -169,7 +169,7 @@
 </section>
 
 <footer>
-    <p>&copy; 2026 GIZIGue. Informasi Gizi Makanan.</p>
+    <p>GIZIGue. Informasi Gizi Makanan.</p>
 </footer>
 </body>
 </html>

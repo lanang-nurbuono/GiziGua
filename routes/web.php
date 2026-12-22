@@ -29,6 +29,7 @@ Route::get('/makanan/tambah', [DaftarController::class, 'create'])->name('makana
 Route::post('/makanan/simpan', [DaftarController::class, 'store'])->name('makanan.store');
 Route::get('/makanan/edit/{id}', [DaftarController::class, 'edit'])->name('makanan.edit');
 Route::put('/makanan/update/{id}', [DaftarController::class, 'update'])->name('makanan.update');
+Route::delete('/makanan/{id}', [DaftarController::class, 'destroy'])->name('makanan.destroy');
 
 
 Route::resource('recipes', RecipeController::class);

@@ -6,10 +6,8 @@
 
     <title>@yield('title', 'GIZIGue')</title>
 
-    {{-- Vite Tailwind CSS & JS (dari layout Resep & Profil) --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    {{-- Style bawaan tim (Home & Daftar Makanan) --}}
     <style>
         * {
             box-sizing: border-box;
@@ -85,7 +83,7 @@
     </div>
 
     <footer>
-        &copy; 2026 GIZIGue
+        GIZIGue
     </footer>
 
 </body>
